@@ -1,0 +1,16 @@
+store_name,store_sku,title,upc,brand,category,size_value,size_unit,price,sale_price,is_on_sale,availability
+Walmart,WM001,Great Value Whole Milk 1 Gallon,078742000001,Great Value,Dairy,128,oz,3.48,,false,in_stock
+Walmart,WM002,Great Value 2% Reduced Fat Milk 1 Gallon,078742000002,Great Value,Dairy,128,oz,3.36,,false,in_stock
+Walmart,WM003,Great Value Large White Eggs 12ct,078742000003,Great Value,Eggs,12,ct,2.78,,false,in_stock
+Walmart,WM004,Great Value White Bread 20oz,078742000004,Great Value,Bread,20,oz,1.68,,false,in_stock
+Walmart,WM005,Great Value Wheat Bread 20oz,078742000005,Great Value,Bread,20,oz,1.88,,false,in_stock
+Walmart,WM006,Boneless Skinless Chicken Breast,078742000006,,Meat,,lb,4.48,,false,in_stock
+Walmart,WM007,80/20 Ground Beef 1lb,078742000007,,Meat,16,oz,5.47,,false,in_stock
+Walmart,WM008,Bananas per lb,078742000008,,Produce,,lb,0.55,,false,in_stock
+Walmart,WM009,Organic Fuji Apples per lb,078742000009,,Produce,,lb,2.34,,false,in_stock
+Walmart,WM010,Russet Potatoes 5lb Bag,078742000010,,Produce,5,lb,3.47,,false,in_stock
+Walmart,WM011,Kraft American Cheese Singles 16ct,021000600001,Kraft,Dairy,16,ct,3.98,,false,in_stock
+Walmart,WM012,Great Value Shredded Mozzarella 8oz,078742000012,Great Value,Dairy,8,oz,2.48,,false,in_stock
+Walmart,WM013,Cheerios Cereal 12oz,016000275003,General Mills,Cereal,12,oz,4.28,,false,in_stock
+Walmart,WM014,Folgers Classic Roast Coffee 30oz,025500201009,Folgers,Coffee,30,oz,8.98,,false,in_stock
+Walmart,WM015,Great Value Butter Unsalted 16oz,078742000015,Great Value,Dairy,16,oz,3.98,,false,in_stock
