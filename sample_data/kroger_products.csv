@@ -1,0 +1,16 @@
+store_name,store_sku,title,upc,brand,category,size_value,size_unit,price,sale_price,is_on_sale,availability
+Kroger,KR001,Kroger Whole Milk 1 Gallon,041100001001,Kroger,Dairy,128,oz,3.99,,false,in_stock
+Kroger,KR002,Kroger 2% Reduced Fat Milk 1 Gallon,041100001002,Kroger,Dairy,128,oz,3.89,,false,in_stock
+Kroger,KR003,Large White Eggs 12ct,041100002001,,Eggs,12,ct,2.99,2.49,true,in_stock
+Kroger,KR004,Kroger White Bread 20oz,041100003001,Kroger,Bread,20,oz,2.49,,false,in_stock
+Kroger,KR005,Kroger Wheat Bread 20oz,041100003002,Kroger,Bread,20,oz,2.79,,false,in_stock
+Kroger,KR006,Boneless Skinless Chicken Breast,041100004001,,Meat,,lb,4.99,3.99,true,in_stock
+Kroger,KR007,80/20 Ground Beef 1lb,041100004002,,Meat,16,oz,5.99,,false,in_stock
+Kroger,KR008,Banana per lb,041100005001,,Produce,,lb,0.59,,false,in_stock
+Kroger,KR009,Organic Fuji Apples per lb,041100005002,,Produce,,lb,2.49,,false,in_stock
+Kroger,KR010,Russet Potatoes 5lb Bag,041100005003,,Produce,5,lb,3.99,,false,in_stock
+Kroger,KR011,Kraft American Cheese Singles 16ct,021000600001,Kraft,Dairy,16,ct,4.29,,false,in_stock
+Kroger,KR012,Kroger Shredded Mozzarella 8oz,041100006001,Kroger,Dairy,8,oz,2.99,,false,in_stock
+Kroger,KR013,Cheerios Cereal 12oz,016000275003,General Mills,Cereal,12,oz,4.49,3.99,true,in_stock
+Kroger,KR014,Folgers Classic Roast Coffee 30oz,025500201009,Folgers,Coffee,30,oz,9.99,,false,in_stock
+Kroger,KR015,Kroger Butter Unsalted 16oz,041100007001,Kroger,Dairy,16,oz,4.49,,false,in_stock

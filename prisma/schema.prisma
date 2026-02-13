@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Store {
+  id            String         @id @default(cuid())
+  name          String         @unique
+  zip           String?
+  createdAt     DateTime       @default(now())
+  storeProducts StoreProduct[]
+  lockedItems   ListItem[]     @relation("LockedStore")
+}
+
+model Product {
+  id            String         @id @default(cuid())
+  canonicalName String
+  brand         String?
+  category      String?
+  sizeValue     Float?
+  sizeUnit      String?
+  upc           String?        @unique
+  imageUrl      String?
+  createdAt     DateTime       @default(now())
+  storeProducts StoreProduct[]
+  aliases       Alias[]
+  listItems     ListItem[]     @relation("ChosenProduct")
+
+  @@index([canonicalName])
+  @@index([brand, canonicalName])
+}
+
+model StoreProduct {
+  id             String   @id @default(cuid())
+  storeId        String
+  productId      String
+  storeSku       String?
+  title          String
+  priceCents     Int
+  unitPriceCents Int?
+  isOnSale       Boolean  @default(false)
+  salePriceCents Int?
+  availability   String   @default("in_stock")
+  lastSeenAt     DateTime @default(now())
+  store          Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([storeId, storeSku])
+  @@unique([storeId, productId])
+  @@index([storeId])
+  @@index([productId])
+}
+
+model Alias {
+  id        String  @id @default(cuid())
+  queryText String
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([queryText])
+}
+
+model List {
+  id        String     @id @default(cuid())
+  name      String     @default("My List")
+  createdAt DateTime   @default(now())
+  items     ListItem[]
+}
+
+model ListItem {
+  id                 String   @id @default(cuid())
+  listId             String
+  queryText          String
+  quantity           Int      @default(1)
+  lockedStoreId      String?
+  chosenProductId    String?
+  allowSubstitution  Boolean  @default(true)
+  list               List     @relation(fields: [listId], references: [id], onDelete: Cascade)
+  lockedStore        Store?   @relation("LockedStore", fields: [lockedStoreId], references: [id])
+  chosenProduct      Product? @relation("ChosenProduct", fields: [chosenProductId], references: [id])
+
+  @@index([listId])
+}

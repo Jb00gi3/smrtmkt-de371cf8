@@ -1,69 +1,156 @@
-# Welcome to your Lovable project
+# SmartMarket
 
-## Project info
+Compare grocery prices across multiple stores. Build a shopping list, select your stores, and SmartMarket finds the cheapest cart — whether you shop at one store or mix and match.
 
-**URL**: https://lovable.dev/projects/5ce6e0ea-7514-4b0c-9313-3deeb49361f8
+## Tech Stack
 
-## How can I edit this code?
+- **Frontend**: Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui
+- **Backend**: Next.js API Routes
+- **Database**: SQLite via Prisma (swap to Postgres by changing `datasource` in schema)
+- **Testing**: Vitest
 
-There are several ways of editing your application.
+## Quick Start
 
-**Use Lovable**
+### 1. Install dependencies
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/5ce6e0ea-7514-4b0c-9313-3deeb49361f8) and start prompting.
+```bash
+npm install
+```
 
-Changes made via Lovable will be committed automatically to this repo.
+### 2. Set up environment
 
-**Use your preferred IDE**
+```bash
+cp .env.example .env
+```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Edit `.env` if you want a different admin password.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 3. Generate Prisma client & push schema
 
-Follow these steps:
+```bash
+npx prisma generate
+npx prisma db push
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### 4. Seed the database (3 stores, 15 products)
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+```bash
+npm run db:seed
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
+### 5. Run the dev server
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Visit [http://localhost:3000](http://localhost:3000).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Pages
 
-**Use GitHub Codespaces**
+| Path       | Description                                                    |
+| ---------- | -------------------------------------------------------------- |
+| `/`        | Landing page with pitch and CTA                                |
+| `/compare` | Main app — store selector, list builder, price comparison      |
+| `/admin`   | Admin panel — CSV upload, data health (password-protected)     |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## CSV Import
 
-## What technologies are used for this project?
+### Via Admin UI
 
-This project is built with .
+1. Go to `/admin` and enter the admin password (default: `smartmarket-admin`)
+2. Upload a CSV file with columns:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```
+store_name, store_sku, title, upc, brand, category, size_value, size_unit, price, sale_price, is_on_sale, availability
+```
 
-## How can I deploy this project?
+### Via CLI
 
-Simply open [Lovable](https://lovable.dev/projects/5ce6e0ea-7514-4b0c-9313-3deeb49361f8) and click on Share -> Publish.
+```bash
+npm run db:import -- sample_data/kroger_products.csv
+npm run db:import -- sample_data/walmart_products.csv
+```
 
-## I want to use a custom domain - is that possible?
+### Sample CSVs
 
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+Two sample CSV files are provided under `sample_data/`:
+- `kroger_products.csv` — 15 products with Kroger pricing
+- `walmart_products.csv` — 15 products with Walmart pricing
+
+## Environment Variables
+
+| Variable         | Description                  | Default              |
+| ---------------- | ---------------------------- | -------------------- |
+| `DATABASE_URL`   | SQLite connection string     | `file:./dev.db`      |
+| `ADMIN_PASSWORD` | Password for admin page      | `smartmarket-admin`  |
+
+## Scripts
+
+| Command             | Description                                 |
+| ------------------- | ------------------------------------------- |
+| `npm run dev`       | Start Next.js dev server                    |
+| `npm run build`     | Production build                            |
+| `npm run test`      | Run unit tests (pricing logic)              |
+| `npm run test:watch`| Run tests in watch mode                     |
+| `npm run db:push`   | Push Prisma schema to database              |
+| `npm run db:generate` | Regenerate Prisma client                  |
+| `npm run db:seed`   | Seed database with sample data              |
+| `npm run db:import` | Import a CSV file (`-- path/to/file.csv`)   |
+
+## Architecture
+
+```
+src/
+├── app/
+│   ├── page.tsx                  # Landing page
+│   ├── compare/page.tsx          # Main comparison app
+│   ├── admin/page.tsx            # Admin panel
+│   └── api/
+│       ├── stores/               # GET stores
+│       ├── products/search/      # GET product search
+│       ├── lists/                # GET/POST/PUT shopping lists
+│       ├── cart/compute/         # POST compute cheapest cart
+│       └── admin/
+│           ├── upload/           # POST CSV upload
+│           └── health/           # GET data health
+├── lib/
+│   ├── db.ts                     # Prisma client singleton
+│   ├── pricing.ts                # Core pricing/matching logic
+│   ├── importer.ts               # CSV import pipeline
+│   └── utils.ts                  # shadcn utilities
+├── components/ui/                # shadcn/ui components
+└── __tests__/
+    └── pricing.test.ts           # Unit tests for pricing logic
+prisma/
+    └── schema.prisma             # Database schema
+scripts/
+    ├── seed.ts                   # Database seed script
+    └── import-csv.ts             # CLI CSV import
+sample_data/
+    ├── kroger_products.csv
+    └── walmart_products.csv
+```
+
+## Core Logic
+
+### normalizeQuery
+Lowercases, strips punctuation, standardizes units (oz, lb, ct, gal, l), collapses whitespace.
+
+### Token overlap matching
+Products are matched by computing token overlap between query and product names, ranking by Jaccard-like score.
+
+### computeCheapestCart
+For each list item:
+1. If locked to a store, only consider that store
+2. If a product is explicitly chosen, use it
+3. Otherwise, find best matches across stores by token overlap
+4. Among top-scoring matches, pick cheapest effective price (sale if applicable)
+5. Multiply by quantity
+
+Returns hybrid cart total, single-store totals, per-item decisions, and savings breakdown.
+
+### Substitution rules (MVP)
+- Size tolerance: within ±20% if same unit
+- Brand preference: prefer same brand but allow others
+- Category: prefer same category when available
